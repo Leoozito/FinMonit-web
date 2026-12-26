@@ -1,0 +1,64 @@
+<div class="layout">
+  <main [class]="step">
+    <header><img src="logomarca.svg" width="36" alt="">FinMonit</header>
+    <h1 #heading tabindex="-1">{{ titles[step] }}</h1>
+    <p>{{ intro[step] }}</p>
+    @if (step === 'create' || step === 'confirm') {
+      <form #entry novalidate (submit)="submit($event)" [attr.aria-busy]="!!busy">
+        @for (field of inputs; track field.id) {
+          @let id = field.id;
+          @let secret = id === 'password' || id === 'repeat';
+          <div>
+            <label [for]="id">{{ field.label }}</label>
+            <div [class.secret]="secret">
+              <input [id]="id" [name]="id" required [readOnly]="!!busy"
+                [type]="secret && !revealed[id] ? 'password' : 'text'"
+                [attr.inputmode]="id === 'code' ? 'numeric' : id === 'email' ? 'email' : null"
+                [attr.autocomplete]="field.autocomplete" [placeholder]="field.example"
+                [attr.autocapitalize]="id === 'name' ? 'words' : 'off'" spellcheck="false"
+                [attr.aria-invalid]="!!errors[id]"
+                [attr.aria-describedby]="id + '-error' + (id === 'username' || id === 'code' || id === 'password' ? ' ' + id + '-help' : '')"
+                (input)="edit(id)">
+              @if (secret) {
+                <button type="button" [attr.aria-pressed]="!!revealed[id]"
+                  [attr.aria-label]="id === 'password' ? 'Mostrar senha' : 'Mostrar confirmação de senha'"
+                  (click)="revealed[id] = !revealed[id]">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M3 3L21 21"/>
+                  </svg>
+                </button>
+              }
+            </div>
+            @switch (id) {
+              @case ('username') { <small id="username-help">Só você vê esse nome. Use de 3 a 30 caracteres, com letra inicial.</small> }
+              @case ('password') { <span id="password-help" class="sr-only">Use de 15 a 128 caracteres.</span> }
+              @case ('code') { <small id="code-help">Digite os seis dígitos antes que o código expire.</small> }
+            }
+            <small [id]="id + '-error'" class="error" role="alert">{{ errors[id] }}</small>
+          </div>
+        }
+        <button type="submit" class="primary" [disabled]="!!busy || api.limited(step)">{{ titles[step] }}</button>
+      </form>
+    }
+    <div class="error" role="alert">{{ alert }}</div>
+    @if (step === 'create' && api.limited('create')) {
+      <div class="error" role="alert">Limite de cadastros atingido. Aguarde antes de tentar novamente.</div>
+    }
+    @if (step === 'confirm' && api.limited('confirm')) {
+      <div class="error" role="alert">Aguarde antes de tentar confirmar novamente.</div>
+    }
+    @if (step === 'confirm' && api.limited('resend')) {
+      <div class="error" role="alert">Aguarde antes de solicitar outro código.</div>
+    }
+    <div role="status">{{ status }}</div>
+    @if (step !== 'create' || busy) {
+      <footer>
+        @if (step === 'confirm') {
+          <div>Não recebeu? <button class="link" type="button" [disabled]="!!busy || api.limited('resend')" (click)="resend()">Reenviar código</button></div>
+        }
+        <button type="button" class="link" (click)="restart()">Recomeçar cadastro</button>
+      </footer>
+    }
+  </main>
+  <aside aria-hidden="true"><img src="01-entrada-casa.png" alt=""></aside>
+</div>
