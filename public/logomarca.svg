@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="161 83 267 273" role="img" aria-labelledby="title">
+  <title id="title">Logomarca</title>
+  <defs>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="166.1" y1="268.5" x2="426.4" y2="84.7">
+      <stop offset="0" stop-color="#00132f"/>
+      <stop offset=".1" stop-color="#00193f"/>
+      <stop offset=".2" stop-color="#011d49"/>
+      <stop offset=".3" stop-color="#011e4a"/>
+      <stop offset=".4" stop-color="#011f4d"/>
+      <stop offset=".5" stop-color="#01255a"/>
+      <stop offset=".6" stop-color="#01357f"/>
+      <stop offset=".7" stop-color="#0147a5"/>
+      <stop offset=".8" stop-color="#0058c2"/>
+      <stop offset=".9" stop-color="#0469d9"/>
+      <stop offset="1" stop-color="#056cde"/>
+    </linearGradient>
+    <linearGradient id="red" gradientUnits="userSpaceOnUse" x1="168" y1="243" x2="385" y2="243">
+      <stop offset="0" stop-color="#ef1026"/>
+      <stop offset=".16" stop-color="#ca0726"/>
+      <stop offset=".29" stop-color="#ac0326"/>
+      <stop offset=".35" stop-color="#a90427"/>
+      <stop offset=".43" stop-color="#b20325"/>
+      <stop offset=".55" stop-color="#d50924"/>
+      <stop offset=".7" stop-color="#f01725"/>
+      <stop offset=".84" stop-color="#fe2728"/>
+      <stop offset="1" stop-color="#fe342c"/>
+    </linearGradient>
+    <linearGradient id="redFold" gradientUnits="userSpaceOnUse" x1="215" y1="270" x2="188" y2="349">
+      <stop offset="0" stop-color="#e60823"/>
+      <stop offset=".35" stop-color="#fa1224"/>
+      <stop offset="1" stop-color="#ff2024"/>
+    </linearGradient>
+    <path id="redOutline" d="M162.2 354 C170.7 297.2 189.4 237.7 250 216 C289.9 201.7 343.9 208.3 384.8 188 C377.2 257.9 329.1 264.3 269 268 C249 269.3 243.5 273.8 238.8 286.5 C226.4 321.5 195.6 343.1 162.2 354 Z"/>
+    <clipPath id="redClip"><use xlink:href="#redOutline"/></clipPath>
+  </defs>
+  <path fill="url(#blue)" d="M166.1 268.5 C159.6 192.3 185.3 140.4 253 122 C309.3 110 376.1 112.1 426.4 84.7 C423.2 138.7 392.5 171.2 341 178 C275.8 187.4 189.6 190.3 166.1 268.5 Z"/>
+  <use xlink:href="#redOutline" fill="url(#red)"/>
+  <path clip-path="url(#redClip)" fill="url(#redFold)" d="M159 358 C165 335 169 318 179 303 C200 274 232 272 269 268 L283 267 L278 363 Z"/>
+</svg>
