@@ -1,4 +1,4 @@
-import { Component, HostListener, OnDestroy, inject, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, OnDestroy, ViewChild, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { SessionService } from './session.service';
@@ -21,7 +21,7 @@ export class AccessComponent implements OnDestroy {
   protected missingUser = false;
   protected missingPassword = false;
   private request?: Subscription;
-  private secret?: HTMLInputElement;
+  @ViewChild('password') private secret?: ElementRef<HTMLInputElement>;
 
   constructor() {
     this.api.notice = undefined;
@@ -38,12 +38,11 @@ export class AccessComponent implements OnDestroy {
       return;
     }
     this.reveal = false;
-    this.secret = password;
     this.busy.set(true);
     this.request = this.api.login(user.value, password.value).subscribe({
       next: () => {
         password.value = user.value = '';
-        void this.router.navigateByUrl('/dispositivos', { replaceUrl: true }).then(moved => {
+        void this.router.navigateByUrl('/dispositivos').then(moved => {
           if (!moved) this.failed();
         }, () => this.failed());
       },
@@ -69,7 +68,7 @@ export class AccessComponent implements OnDestroy {
   @HostListener('window:pagehide')
   protected clear(): void {
     this.request?.unsubscribe();
-    if (this.secret) this.secret.value = '';
+    if (this.secret) this.secret.nativeElement.value = '';
     this.busy.set(false);
     this.reveal = false;
   }

@@ -35,10 +35,9 @@ function completed(response: HttpResponse<unknown>): void {
 @Injectable({ providedIn: 'root' })
 export class SessionService {
   private readonly http = inject(HttpClient);
-  private readonly channel = typeof BroadcastChannel === 'function'
+  readonly changes = typeof BroadcastChannel === 'function'
     ? new BroadcastChannel('finmonit-access') : null;
   readonly limited = signal(false);
-  readonly changes = this.channel;
   notice: 'expired' | 'logout' | 'unavailable' | undefined;
 
   current() {
@@ -70,7 +69,7 @@ export class SessionService {
       switchMap(() => this.http.post(base + 'login', { identifier, password }, options)),
       map(completed),
       tap({
-        next: () => this.channel?.postMessage('changed'),
+        next: () => this.changes?.postMessage('changed'),
         error: (error: HttpErrorResponse) => {
           if (error.status !== 429) return;
           const seconds = Number(error.headers?.get('Retry-After'));
@@ -89,7 +88,7 @@ export class SessionService {
         ? this.http.delete(base + 'sessions/' + other.id, options)
         : this.http.post(base + 'logout', {}, options)),
       map(completed),
-      tap(() => { if (!other) this.channel?.postMessage('changed'); })
+      tap(() => { if (!other) this.changes?.postMessage('changed'); })
     );
   }
 }

@@ -5,7 +5,10 @@
 <symbol id="desktop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M1 20h22"/></symbol>
 </svg>
 <header><nav aria-label="Conta"><div class="line brand"><img src="logomarca.svg" width="32" alt="">FinMonit</div>
-<button class="plain" id="refresh" [hidden]="!active" [disabled]="busy" (click)="load()"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 5v6h-6M4 19v-6h6M20 11a8 8 0 0 0-14-4m-2 6a8 8 0 0 0 14 4"/></svg>Atualizar</button></nav></header>
+@if (active) {
+<button class="plain" id="refresh" [disabled]="busy" (click)="load()"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 5v6h-6M4 19v-6h6M20 11a8 8 0 0 0-14-4m-2 6a8 8 0 0 0 14 4"/></svg>Atualizar</button>
+}
+</nav></header>
 <main>
 <h1 #heading tabindex="-1">Sessões e dispositivos</h1>
 <p>Confira onde sua conta está aberta e encerre as sessões que você não reconhece.</p>
