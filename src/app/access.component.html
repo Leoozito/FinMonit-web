@@ -1,0 +1,55 @@
+@if (!login) {
+  <main class="entry">
+    <header><img src="logomarca.svg" width="36" alt="">FinMonit</header>
+    <img class="house" src="01-entrada-casa.png" alt="">
+    <div>
+      <h1>Suas finanças,<br>em família<br>ou só suas.</h1>
+      <p>Organize receitas, despesas e vencimentos em um só lugar.</p>
+      <a routerLink="/entrar">Entrar</a>
+      <a routerLink="/cadastro">Criar conta</a>
+    </div>
+  </main>
+} @else {
+  <div class="login">
+    <div>
+      <header><img src="logomarca.svg" width="36" alt="">FinMonit</header>
+      <main>
+        <h1>Entrar</h1>
+        @switch (notice) {
+          @case ('expired') { <p>Sua sessão expirou. Entre novamente para continuar.</p> }
+          @case ('logout') { <p>Você saiu da conta. Entre novamente para continuar.</p> }
+          @default { <p>Use seu e-mail ou nome de usuário para entrar.</p> }
+        }
+        <form novalidate (submit)="submit($event, user, password)" [attr.aria-busy]="busy()">
+          <div>
+            <label for="login">E-mail ou nome de usuário</label>
+            <input #user required id="login" autocomplete="username" autocapitalize="off" spellcheck="false"
+              placeholder="Ex.: luiza.silva" aria-describedby="identityError" [readOnly]="busy()"
+              [attr.aria-invalid]="missingUser" (input)="missingUser = false; error.set('')">
+            <small class="error" role="alert" id="identityError">{{ missingUser ? 'Informe seu e-mail ou nome de usuário.' : '' }}</small>
+          </div>
+          <div>
+            <label for="password">Senha</label>
+            <section>
+              <input #password required id="password" [type]="reveal ? 'text' : 'password'"
+                autocomplete="current-password" placeholder="Digite sua senha" [readOnly]="busy()"
+                aria-describedby="passwordError" [attr.aria-invalid]="missingPassword"
+                (input)="missingPassword = false; error.set('')">
+              <button type="button" aria-label="Mostrar senha" [attr.aria-pressed]="reveal"
+                [disabled]="busy()" (click)="reveal = !reveal">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M3 3L21 21"/>
+                </svg>
+              </button>
+            </section>
+            <small class="error" role="alert" id="passwordError">{{ missingPassword ? 'Informe sua senha.' : '' }}</small>
+          </div>
+          <div id="alert" role="alert">{{ api.limited() ? 'Muitas tentativas. Tente novamente mais tarde.' : error() }}</div>
+          <button id="submit" [disabled]="busy() || api.limited()">{{ busy() ? 'Entrando…' : 'Entrar' }}</button>
+        </form>
+        <footer>Ainda não tem uma conta? <a routerLink="/cadastro">Criar conta</a></footer>
+      </main>
+    </div>
+    <aside aria-hidden="true"><img src="01-entrada-casa.png" alt=""></aside>
+  </div>
+}

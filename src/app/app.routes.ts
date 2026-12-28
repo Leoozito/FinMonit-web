@@ -1,9 +1,15 @@
 import { Routes } from '@angular/router';
+import { AccessComponent } from './access.component';
+import { DevicesComponent } from './devices.component';
 import { RegistrationComponent } from './registration.component';
+import { sessionGuard } from './session.guard';
 
 export const routes: Routes = [
+  { path: '', pathMatch: 'full', component: AccessComponent, title: 'FinMonit' },
+  { path: 'entrar', component: AccessComponent, title: 'Entrar · FinMonit' },
   { path: 'cadastro', component: RegistrationComponent, title: 'Criar conta · FinMonit' },
   { path: 'confirmar-email', component: RegistrationComponent, title: 'Confirmar e-mail · FinMonit' },
-  { path: '', pathMatch: 'full', redirectTo: 'cadastro' },
-  { path: '**', redirectTo: 'cadastro' }
+  { path: 'dispositivos', component: DevicesComponent, canActivate: [sessionGuard],
+    title: 'Sessões e dispositivos · FinMonit' },
+  { path: '**', redirectTo: '' }
 ];

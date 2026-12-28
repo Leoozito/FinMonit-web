@@ -1,0 +1,62 @@
+* { box-sizing:border-box }
+:host { color:#011e4d; font:16px/1.5 Inter,Arial,sans-serif }
+:focus-visible { outline:3px solid #011e4d; outline-offset:3px }
+header { display:flex; align-items:center; gap:10px; font:bold 28px Inter,Arial,sans-serif; letter-spacing:-1px }
+.entry,.login { width:min(1200px,100% - 96px); margin:auto; min-height:100vh; display:grid; padding:28px 0 }
+.entry { grid-template-columns:390px 56%; justify-content:space-between; align-content:center }
+.entry header { margin-bottom:46px; align-self:end }
+.house { width:100%; grid-area:1/2/3/3; align-self:center }
+h1 { font-size:54px; line-height:1.07; letter-spacing:-.045em; margin:0 }
+p,small,footer { color:#50617a }
+.entry p { font-size:18px; margin:22px 0 30px }
+.entry a { display:flex; align-items:center; justify-content:center; font-weight:700; text-decoration:none; background:#0468bf; color:white; min-height:52px; border-radius:12px; margin-top:12px }
+.entry a+a { background:white; color:#0468bf; border:1px solid #0468bf }
+.entry a:hover,#submit:hover { background:#011e4d; color:white }
+.login { grid-template-columns:40% 1fr; gap:0 48px; align-items:center }
+.login header { margin-bottom:26px }
+aside img { width:100%; display:block }
+.login h1 { font-size:44px; line-height:1.12 }
+.login p { margin:10px 0 22px }
+form { display:grid; gap:16px }
+label { display:block; font:bold 15px/20px Inter,Arial,sans-serif; margin-bottom:6px }
+label[for=password] { margin-bottom:8px }
+small { display:block; font-size:14px; line-height:20px; margin-top:5px }
+input,button { font:inherit; color:inherit; border-radius:12px; width:100%; height:50px; background:white; border:1px solid #78889f; padding:0 14px }
+input:hover,input:focus { border-color:#0468bf }
+input::placeholder { color:#5e6f87 }
+button { cursor:pointer; font-weight:bold }
+#submit { background:#0468bf; color:white; border:none; height:52px; margin-top:6px }
+button:disabled { cursor:wait }
+footer { text-align:center; margin-top:8px }
+footer a { display:inline-flex; align-items:center; min-height:48px; color:#0468bf; font-weight:bold; text-underline-offset:3px }
+footer a:hover { color:#011e4d }
+[aria-invalid=true] { border:2px solid #a70327 }
+#alert,.error { color:#a70327 }
+#alert:empty,.error:empty { display:none }
+section { position:relative }
+section input { padding-right:52px }
+section button { position:absolute; right:3px; top:3px; height:44px; width:44px; padding:11px; color:#50617a; border:none }
+section button:hover { color:#0468bf; background:#eef6ff }
+svg { display:block }
+[aria-pressed=false] path:last-child { display:none }
+@media(max-width:1000px) {
+  .login,.entry { grid-template-columns:100%; width:min(480px,100% - 48px) }
+  .login { align-content:center }
+  .entry { padding:40px 0; align-content:start }
+  header { justify-content:center; font-size:24px }
+  .entry header { margin:12px 0 24px }
+  .house { grid-area:auto; width:min(100%,390px); justify-self:center; margin-bottom:20px }
+  .entry p { font-size:16px; margin:16px 0 24px }
+  aside { display:none }
+  h1,.login h1 { font-size:40px }
+}
+@media(max-width:540px) {
+  h1,.login h1 { font-size:32px }
+  .login,.entry { padding:24px 0 }
+  .login header { margin-bottom:24px }
+  .entry header { margin:24px 0 20px }
+  .house { width:90% }
+  form { gap:14px }
+  .entry p { margin:12px 0 22px }
+  .login p { margin:8px 0 18px }
+}
