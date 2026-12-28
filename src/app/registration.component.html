@@ -56,7 +56,11 @@
         @if (step === 'confirm') {
           <div>Não recebeu? <button class="link" type="button" [disabled]="!!busy || api.limited('resend')" (click)="resend()">Reenviar código</button></div>
         }
-        <button type="button" class="link" (click)="restart()">Recomeçar cadastro</button>
+        @if (step === "success") {
+          <a href="/entrar" class="link" style="display:flex;align-items:center;justify-content:center;min-height:48px;font-weight:bold">Entrar</a>
+        } @else {
+          <button type="button" class="link" (click)="restart()">Recomeçar cadastro</button>
+        }
       </footer>
     }
   </main>

@@ -54,7 +54,7 @@ export class RegistrationComponent implements AfterViewInit, OnDestroy {
   protected readonly intro = {
     create: 'Confirme seu e-mail com um código na próxima etapa.',
     confirm: 'Solicitação recebida. Use o código do e-mail para continuar.',
-    success: 'A entrada no FinMonit estará disponível em uma próxima etapa.',
+    success: 'Sua conta está pronta. Entre com seu e-mail ou nome de usuário.',
     lost: 'Por segurança, a confirmação só funciona na página em que você iniciou o cadastro.'
   };
   protected errors: Partial<Record<Field, string>> = {};
