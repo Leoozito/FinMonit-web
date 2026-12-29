@@ -60,7 +60,7 @@ export class SessionService {
     }));
   }
 
-  private csrf() {
+  csrf() {
     return this.http.get(base + 'csrf', options).pipe(map(completed));
   }
 

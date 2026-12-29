@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { AccessComponent } from './access.component';
 import { DevicesComponent } from './devices.component';
 import { RegistrationComponent } from './registration.component';
+import { PasswordComponent } from './password.component';
 import { sessionGuard } from './session.guard';
 
 export const routes: Routes = [
@@ -11,5 +12,11 @@ export const routes: Routes = [
   { path: 'confirmar-email', component: RegistrationComponent, title: 'Confirmar e-mail · FinMonit' },
   { path: 'dispositivos', component: DevicesComponent, canActivate: [sessionGuard],
     title: 'Sessões e dispositivos · FinMonit' },
+  { path: 'recuperar-senha', component: PasswordComponent, data: { action: 'recovery' },
+    title: 'Recuperar acesso · FinMonit' },
+  { path: 'redefinir-senha', component: PasswordComponent, data: { action: 'reset' },
+    title: 'Redefinir senha · FinMonit' },
+  { path: 'alterar-senha', component: PasswordComponent, data: { action: 'change' },
+    canActivate: [sessionGuard], title: 'Alterar senha · FinMonit' },
   { path: '**', redirectTo: '' }
 ];
