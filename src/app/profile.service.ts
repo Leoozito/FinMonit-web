@@ -1,6 +1,7 @@
-import { HttpClient, HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpResponse, HttpXsrfTokenExtractor } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { map } from 'rxjs';
+import { Observable, map, switchMap, throwError } from 'rxjs';
+import { Device } from './session.service';
 
 export interface Profile {
   name: string;
@@ -30,12 +31,22 @@ function profile(response: HttpResponse<Profile>): Profile {
 @Injectable({ providedIn: 'root' })
 export class ProfileService {
   private readonly http = inject(HttpClient);
+  private readonly xsrf = inject(HttpXsrfTokenExtractor);
 
   load() {
     return this.http.get<Profile>(url, options).pipe(map(profile));
   }
 
-  save(name: string) {
-    return this.http.patch<Profile>(url, { name }, options).pipe(map(profile));
+  save(name: string, checkedSession: Observable<Device>) {
+    // Pin the pre-check token so an intervening login cannot authorize this edit.
+    const token = this.xsrf.getToken();
+    if (!token) return throwError(() => new Error('CSRF indisponível'));
+    return checkedSession.pipe(
+      switchMap(() => {
+        if (this.xsrf.getToken() !== token) throw { status: 401 };
+        return this.http.patch<Profile>(url, { name }, { ...options, headers: { 'X-XSRF-TOKEN': token } });
+      }),
+      map(profile)
+    );
   }
 }

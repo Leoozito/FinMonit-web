@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Subscription, switchMap, tap } from 'rxjs';
+import { Subscription, map, switchMap, tap } from 'rxjs';
 import { Profile, ProfileService, validName } from './profile.service';
 import { SessionService } from './session.service';
 
@@ -61,7 +61,10 @@ export class ProfileComponent implements OnInit, OnDestroy {
   protected load(): void {
     if (this.leaving || document.hidden) return;
     this.clear();
-    this.request = this.checkSession().pipe(switchMap(() => this.api.load())).subscribe({
+    this.request = this.checkSession().pipe(
+      switchMap(() => this.api.load()),
+      switchMap(data => this.checkSession().pipe(map(() => data)))
+    ).subscribe({
       next: data => {
         this.profile = data;
         this.change.markForCheck();
@@ -98,10 +101,8 @@ export class ProfileComponent implements OnInit, OnDestroy {
     this.error = '';
     this.saving = true;
     this.status = 'Salvando…';
-    // Another tab can change the account while CSRF is being refreshed.
     this.request = this.session.csrf().pipe(
-      switchMap(() => this.checkSession()),
-      switchMap(() => this.api.save(name)),
+      switchMap(() => this.api.save(name, this.checkSession())),
       tap(data => {
         if (data.username !== current.username || data.email !== current.email) throw { status: 401 };
         if (data.name !== name) throw new Error('Alteração não confirmada');
