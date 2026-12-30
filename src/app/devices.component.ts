@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Subscription, switchMap } from 'rxjs';
 import { Device, SessionService } from './session.service';
 
@@ -8,6 +8,7 @@ const clock = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-dig
 
 @Component({
   selector: 'app-devices',
+  imports: [RouterLink],
   templateUrl: './devices.component.html',
   styleUrl: './devices.component.css'
 })
@@ -19,6 +20,11 @@ export class DevicesComponent implements OnInit, OnDestroy {
   private expiry?: ReturnType<typeof setTimeout>;
   private leaving = false;
   private readonly invalidate = () => this.leave('expired');
+  private readonly onChange = (event: MessageEvent) => {
+    // A public reset may belong to another account on this browser.
+    if (event.data === 'recheck') this.load();
+    else this.invalidate();
+  };
 
   @ViewChild('dialog') private dialog?: ElementRef<HTMLDialogElement>;
   @ViewChild('heading') private heading?: ElementRef<HTMLHeadingElement>;
@@ -32,7 +38,7 @@ export class DevicesComponent implements OnInit, OnDestroy {
   protected feedback = '';
 
   ngOnInit(): void {
-    this.api.changes?.addEventListener('message', this.invalidate);
+    this.api.changes?.addEventListener('message', this.onChange);
     if (!document.hidden) this.load(false);
   }
 
@@ -150,7 +156,7 @@ export class DevicesComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.api.changes?.removeEventListener('message', this.invalidate);
+    this.api.changes?.removeEventListener('message', this.onChange);
     clearTimeout(this.expiry);
     this.discard();
   }

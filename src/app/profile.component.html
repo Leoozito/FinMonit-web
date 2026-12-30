@@ -1,0 +1,67 @@
+<header>
+  <nav aria-label="Conta">
+    <div class="line brand"><img src="logomarca.svg" width="32" alt="">FinMonit</div>
+    <a routerLink="/dispositivos">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Voltar
+    </a>
+  </nav>
+</header>
+<main>
+  <h1>Meu perfil</h1>
+  <p>Confira os dados que você usa para entrar no FinMonit.</p>
+  <div class="grid">
+    <section>
+      <h2>Dados pessoais</h2>
+      @if (profile) {
+        <dl>
+          <div>
+            <dt>@if (editing) { <label for="name">Nome</label> } @else { Nome }</dt>
+            <dd>
+              @if (editing) {
+                <form novalidate (submit)="save($event, input)" (keydown.escape)="toggle(false)">
+                  <input #input id="name" aria-describedby="help error" autocomplete="off" required
+                    [value]="profile.name" [disabled]="saving" [attr.aria-invalid]="invalid || null"
+                    (input)="invalid = false; error = ''">
+                  <small id="help">Use até 120 caracteres.</small>
+                  <div id="error" role="alert">{{ limit || error }}</div>
+                  <div class="line">
+                    <button class="primary" [disabled]="saving || !!limit">Salvar nome</button>
+                    <button id="cancel" type="button" [disabled]="saving" (click)="toggle(false)">Cancelar</button>
+                  </div>
+                </form>
+              } @else {
+                <div class="line between">
+                  <span>{{ profile.name }}</span>
+                  <button #edit id="edit" aria-label="Editar nome" (click)="toggle(true)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4"/></svg>Editar
+                  </button>
+                </div>
+              }
+              <div role="status">{{ status }}</div>
+            </dd>
+          </div>
+          <div><dt>Nome de usuário</dt><dd>{{ profile.username }}</dd></div>
+          <div><dt>E-mail</dt><dd>{{ profile.email }}</dd></div>
+        </dl>
+      } @else if (error) {
+        <p role="alert">{{ error }}</p>
+        <button (click)="load()">Tentar novamente</button>
+      } @else {
+        <p role="status">Carregando perfil…</p>
+      }
+    </section>
+    <section>
+      <h2>Segurança da conta</h2>
+      <a class="item" routerLink="/alterar-senha">
+        <span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg></span>
+        <span><strong>Alterar senha</strong><small>Escolha uma nova senha de acesso.</small></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+      <a class="item" routerLink="/dispositivos">
+        <span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1M5 21h5m-2-4v4"/><rect x="13" y="9" width="9" height="13" rx="2"/><path d="M17 19h1"/></svg></span>
+        <span><strong>Sessões e dispositivos</strong><small>Veja onde sua conta está aberta.</small></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+    </section>
+  </div>
+</main>

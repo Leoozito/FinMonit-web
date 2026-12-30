@@ -44,6 +44,7 @@
             </section>
             <small class="error" role="alert" id="passwordError">{{ missingPassword ? 'Informe sua senha.' : '' }}</small>
           </div>
+          <a routerLink="/recuperar-senha">Esqueci minha senha</a>
           <div id="alert" role="alert">{{ api.limited() ? 'Muitas tentativas. Tente novamente mais tarde.' : error() }}</div>
           <button id="submit" [disabled]="busy() || api.limited()">{{ busy() ? 'Entrando…' : 'Entrar' }}</button>
         </form>

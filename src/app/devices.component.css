@@ -80,3 +80,7 @@ dialog h2 { font-size:23px; margin:14px 0 8px }
   .brand { gap:5px }
   .plain { gap:4px }
  }
+.account-actions { display:flex; align-items:baseline; gap:0 20px; flex-wrap:wrap }
+.account-actions a { display:inline-flex; align-items:center; min-height:44px; color:#0468bf; font-weight:bold; text-underline-offset:3px }
+.account-actions a:hover { color:#011e4d }
+@media(max-width:620px) { .account-actions { justify-content:center } }

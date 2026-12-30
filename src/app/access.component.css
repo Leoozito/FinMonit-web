@@ -60,3 +60,5 @@ svg { display:block }
   .entry p { margin:12px 0 22px }
   .login p { margin:8px 0 18px }
 }
+form a { display:flex; align-items:center; min-height:48px; justify-self:end; margin:-10px 0 -12px; color:#0468bf; font:bold 15px Inter,Arial,sans-serif; text-underline-offset:3px }
+form a:hover { color:#011e4d }
