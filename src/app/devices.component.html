@@ -22,6 +22,7 @@
     <p>Início em <time [attr.datetime]="active.createdAt">{{ when(active.createdAt) }}</time><b class="sep"> · </b><span>Última atividade <time [attr.datetime]="active.lastActiveAt">{{ when(active.lastActiveAt, true) }}</time></span></p>
 <div class="account-actions">
 <button id="logout" (click)="end()" [disabled]="busy"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5m-1-9h12m-5-5 5 5-5 5"/></svg>Sair deste dispositivo</button>
+<a routerLink="/perfil">Meu perfil</a>
 <a routerLink="/alterar-senha">Alterar senha</a>
 </div>
 <svg class="scene" aria-hidden="true" viewBox="0 0 360 210">
